@@ -77,7 +77,8 @@ p.lead {
   cursor: pointer;
 }
 
-.pregnancy-item input[type="checkbox"] {
+.pregnancy-item input[type="checkbox"],
+.pregnancy-item input[type="radio"] {
   width: auto !important;
   margin-right: 6px;
   margin-top: 4px;

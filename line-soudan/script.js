@@ -32,6 +32,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ▼▼▼ 何で知ったか：「その他」を選んだときだけ記入欄を出す ▼▼▼
+  const sourceRadios = Array.prototype.slice.call(document.querySelectorAll(".source-radio"));
+  const sourceOther = document.getElementById("sourceOther");
+  if (sourceOther) {
+    sourceRadios.forEach(r => r.addEventListener("change", () => {
+      const other = document.getElementById("sourceOtherRadio");
+      sourceOther.style.display = (other && other.checked) ? "" : "none";
+    }));
+  }
+
   btn.addEventListener("click", (e) => {
     e.preventDefault();
 
@@ -75,6 +85,18 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    // ▼▼▼ 0-5. 何で知ったか（必須） ▼▼▼
+    const sourceChecked = sourceRadios.find(r => r.checked);
+    if (sourceRadios.length && !sourceChecked) {
+      alert("れいわ漢方薬局を何で知ったかをお選びください。");
+      document.getElementById("sourceGroup").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    let source = sourceChecked ? sourceChecked.value : "";
+    if (source === "その他" && sourceOther && sourceOther.value.trim()) {
+      source = `その他（${sourceOther.value.trim()}）`;
+    }
+
     // ▼▼▼ 1. 基本情報の取得 ▼▼▼
     const name = nameInput ? nameInput.value.trim() : "";
     const kana = kanaInput ? kanaInput.value.trim() : "";
@@ -116,6 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
 いつから：${duration || "不明"}
 服用薬：${medicine || "なし"}
 これまでに飲んだ漢方薬：${kampoHistory || "なし"}${pregnancyLine}
+知ったきっかけ：${source || "未回答"}
 
 【その他】
 ${note || "なし"}
