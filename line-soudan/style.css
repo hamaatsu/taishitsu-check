@@ -279,3 +279,24 @@ p.lead {
 .group-section h2 {
   border-left-color: #8a7565;
 }
+
+/* ▼ 2026-11-29 チェックの四角を文字の行の真ん中にそろえる（iPhone の Safari で四角が文字よりずれていた） */
+.section label.pregnancy-item,
+.section label.question-item {
+  align-items: center !important;
+  gap: 8px;
+  line-height: 1.5;
+}
+.section label.pregnancy-item input[type="checkbox"],
+.section label.pregnancy-item input[type="radio"],
+.section label.question-item input[type="checkbox"] {
+  margin: 0 !important;
+  width: 20px !important;
+  height: 20px;
+  flex: 0 0 20px;
+}
+.section label.question-item {
+  display: flex;
+  margin-bottom: 0;
+  font-weight: normal;
+}
