@@ -8,15 +8,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const pregnancyGroup = document.getElementById("pregnancyGroup");
   const pregnancyChecks = Array.prototype.slice.call(document.querySelectorAll(".pregnancy-check"));
 
+  // ▼▼▼ 相談したい症状の分類：選んだ分類の質問だけを出す（2026-11-29 最初の問診→症状別に聞く） ▼▼▼
+  const catChecks = Array.prototype.slice.call(document.querySelectorAll(".cat-check"));
+  const groupSections = Array.prototype.slice.call(document.querySelectorAll(".group-section"));
+  const showGroups = () => {
+    const on = catChecks.filter(c => c.checked).map(c => c.value);
+    groupSections.forEach(sec => {
+      sec.style.display = on.indexOf(sec.getAttribute("data-group")) >= 0 ? "" : "none";
+    });
+  };
+  catChecks.forEach(c => c.addEventListener("change", showGroups));
+
   if (genderSelect && pregnancyGroup) {
     const togglePregnancy = () => {
       const hide = genderSelect.value === "男性";
       pregnancyGroup.style.display = hide ? "none" : "";
       if (hide) pregnancyChecks.forEach(c => { c.checked = false; });
+      // 婦人科の分類も男性のときは出さない
+      Array.prototype.slice.call(document.querySelectorAll('[data-female-only="1"]')).forEach(lb => {
+        // 🔴 .pregnancy-item は display:flex !important なので、ふつうの style.display では消えない
+        if (hide) { lb.style.setProperty("display", "none", "important"); } else { lb.style.removeProperty("display"); }
+        const c = lb.querySelector("input");
+        if (hide && c) c.checked = false;
+      });
+      showGroups();
     };
     genderSelect.addEventListener("change", togglePregnancy);
     togglePregnancy();
   }
+  showGroups();
 
   // ▼▼▼ 妊娠・授乳欄：「いずれも該当しない」と他の項目は同時に選べない ▼▼▼
   const pregnancyNone = document.getElementById("pregnancyNone");
@@ -76,6 +96,14 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    // ▼▼▼ 0-3b. 相談したい症状の分類（必須・1つ以上） ▼▼▼
+    const catPicked = catChecks.filter(c => c.checked);
+    if (catChecks.length && catPicked.length === 0) {
+      alert("相談したい症状の分類を1つ以上お選びください。あてはまるものがない場合は「その他」をお選びください。");
+      document.getElementById("categoryGroup").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
     // ▼▼▼ 0-4. 妊娠・授乳（必須・女性のみ表示） ▼▼▼
     const pregnancyShown = pregnancyGroup && pregnancyGroup.style.display !== "none";
     const pregnancySelected = pregnancyChecks.filter(c => c.checked).map(c => c.value);
@@ -110,19 +138,33 @@ document.addEventListener("DOMContentLoaded", () => {
     // ★追加：その他欄の取得
     const note = document.getElementById("userNote").value;
 
-    // ▼▼▼ 2. 全ての質問項目を取得して処理 ▼▼▼
-    const allQuestions = document.querySelectorAll('.question-item input[type="checkbox"]');
-    
+    // ▼▼▼ 2. 質問の答えを集める ▼▼▼
+    // 🔴 2026-11-29 から形が変わった（正本＝clients/kampo/line/consultations/intake/_問診票テンプレ.md）
+    //    3段階の項目＝「項目名：よくある／ときどき／ない」、あり・なしの項目＝「項目名+／項目名-」
+    //    共通は【回答データ】、選んだ分類の質問は【症状別：分類名】に入れる
+    const lineOf = (box) => {
+      const out = [];
+      box.querySelectorAll(".level-item").forEach(row => {
+        const on = row.querySelector('input[type="radio"]:checked');
+        out.push(`${row.getAttribute("data-name")}：${on ? on.value : "ない"}`);
+      });
+      box.querySelectorAll(".question-item").forEach(row => {
+        const c = row.querySelector('input[type="checkbox"]');
+        out.push(`${row.getAttribute("data-name")}${c && c.checked ? "+" : "-"}`);
+      });
+      box.querySelectorAll(".group-text").forEach(t => {
+        out.push(`${t.getAttribute("data-key")}：${t.value.trim() || "なし"}`);
+      });
+      return out;
+    };
     let symptomList = [];
-
-    allQuestions.forEach(input => {
-      let text = input.parentElement.innerText || input.parentElement.textContent;
-      text = text.replace(/[\n\r]+|^\s+|\s+$/g, ''); 
-
-      // チェックがあれば「+」、なければ「-」
-      const mark = input.checked ? "+" : "-";
-      symptomList.push(`${text}${mark}`);
+    document.querySelectorAll(".common-section").forEach(sec => { symptomList = symptomList.concat(lineOf(sec)); });
+    const groupBlocks = [];
+    groupSections.forEach(sec => {
+      if (sec.style.display === "none") return;
+      groupBlocks.push(`【症状別：${sec.getAttribute("data-label")}】\n${lineOf(sec).join("\n")}`);
     });
+    const catLabels = catPicked.map(c => c.getAttribute("data-label") || c.value);
 
     // ▼▼▼ 3. LINEに送る文章を作成 ▼▼▼
     // 男性で妊娠・授乳欄を出していない場合は、その行ごと送らない
@@ -135,6 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
 性別：${gender || "未入力"}
 地域：${pref || "未入力"}
 困っている症状：${symptom || "なし"}
+相談したい症状の分類：${catLabels.join("、") || "未回答"}
 いつから：${duration || "不明"}
 服用薬：${medicine || "なし"}
 これまでに飲んだ漢方薬：${kampoHistory || "なし"}${pregnancyLine}
@@ -145,7 +188,7 @@ ${note || "なし"}
 
 【回答データ】
 ${symptomList.join('\n')}
-
+${groupBlocks.length ? "\n" + groupBlocks.join("\n\n") + "\n" : ""}
 この内容で漢方相談をお願いします。`;
 
     // ▼▼▼ 4. LINEを起動する ▼▼▼

@@ -107,7 +107,21 @@
         <label for="userSymptom">いま一番困っている症状（必須）</label>
         <textarea id="userSymptom" rows="2" placeholder="例：生理痛がひどい ／ はっきりしないが調子が出ない"></textarea>
       </div>
-
+      <!-- 相談したい症状の分類ここから（build_intake_v02.py が作る） -->
+      <div class="form-group" id="categoryGroup">
+        <label>相談したい症状の分類（必須・あてはまるものすべて）</label>
+        <div class="pregnancy-grid">
+          <label class="pregnancy-item"><input type="checkbox" class="cat-check" value="口臭" data-label="口臭・体臭"> 口臭・体臭</label>
+          <label class="pregnancy-item"><input type="checkbox" class="cat-check" value="肌" data-label="肌（ニキビ・肌荒れ）"> 肌（ニキビ・肌荒れ）</label>
+          <label class="pregnancy-item" data-female-only="1"><input type="checkbox" class="cat-check" value="婦人科" data-label="婦人科（月経・PMS・更年期・妊活）"> 婦人科（月経・PMS・更年期・妊活）</label>
+          <label class="pregnancy-item"><input type="checkbox" class="cat-check" value="胃腸" data-label="胃腸・便通"> 胃腸・便通</label>
+          <label class="pregnancy-item"><input type="checkbox" class="cat-check" value="眠り・気分" data-label="眠り・気分"> 眠り・気分</label>
+          <label class="pregnancy-item"><input type="checkbox" class="cat-check" value="鼻・のど" data-label="鼻・のど"> 鼻・のど</label>
+          <label class="pregnancy-item"><input type="checkbox" class="cat-check" value="その他" data-label="その他"> その他</label>
+        </div>
+        <p class="pregnancy-note">選んだ分類の質問が、このあとに出ます。</p>
+      </div>
+      <!-- 相談したい症状の分類ここまで -->
       <div class="form-group">
         <label for="userDuration">その症状はいつからありますか？</label>
         <input type="text" id="userDuration" placeholder="例：3年前から、中学生の頃から">
@@ -160,273 +174,461 @@
       </div>
     </div>
 
+    <!-- 問診の項目ここから（build_intake_v02.py が作る） -->
     <div class="section">
-      <h2>感情・眠り</h2>
-      <div class="questions-grid">
-        <label class="question-item">
-          <input type="checkbox">
-          <span>イライラしやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>怒りっぽい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>不安になりやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>緊張しやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>ため息が多い／胸がつかえる</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>夢が多い</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>眠りが浅い</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>日中に眠くなりやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>暑くて寝つけない</span>
-        </label>
+      <h2>からだの状態（全員）</h2>
+      <p class="section-note">それぞれ「よくある・ときどき・ない」から選んでください。</p>
+    </div>
+    <div class="section common-section">
+      <h3>寒い・暑い</h3>
+      <div class="levels">
+        <div class="level-item" data-name="寒がり・手足が冷える">
+          <span class="lv-name">寒がり・手足が冷える</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q101" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q101" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q101" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="顔がのぼせる">
+          <span class="lv-name">顔がのぼせる</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q102" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q102" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q102" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="上半身が熱く下半身が冷える">
+          <span class="lv-name">上半身が熱く下半身が冷える</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q103" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q103" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q103" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="ほてる・暑くて寝つけない">
+          <span class="lv-name">ほてる・暑くて寝つけない</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q104" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q104" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q104" value="ない" checked><span>ない</span></label></span>
+        </div>
       </div>
     </div>
-
-    <div class="section">
-      <h2>体の傾向</h2>
-      <div class="questions-grid">
-        <label class="question-item">
-          <input type="checkbox">
-          <span>寒がり／手足が冷える</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>顔がのぼせやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>上半身が熱く下半身が冷える</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>むくみやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>体が重だるい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>汗をかきやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>少し動くと疲れやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>顔色が悪い／血の気が少ない</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>息切れしやすい</span>
-        </label>
+    <div class="section common-section">
+      <h3>疲れ・気力</h3>
+      <div class="levels">
+        <div class="level-item" data-name="少し動くと疲れる">
+          <span class="lv-name">少し動くと疲れる</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q105" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q105" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q105" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="食後に眠くなる">
+          <span class="lv-name">食後に眠くなる</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q106" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q106" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q106" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="汗をかきやすい">
+          <span class="lv-name">汗をかきやすい</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q107" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q107" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q107" value="ない" checked><span>ない</span></label></span>
+        </div>
       </div>
     </div>
-
-    <div class="section">
-      <h2>体の状態</h2>
-      <div class="questions-grid">
-        <label class="question-item">
-          <input type="checkbox">
-          <span>肩や首がこりやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>痛みが同じ場所にとどまる</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>手足がしびれる</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>乾燥肌でかさつく</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>シミ・くすみが気になる</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>ニキビ／吹き出物が出やすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>炎症や赤みが出やすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>ほてりを感じやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>夜に寝汗をかく</span>
-        </label>
+    <div class="section common-section">
+      <h3>血の不足・巡り</h3>
+      <div class="levels">
+        <div class="level-item" data-name="顔色が悪い・血の気が少ない">
+          <span class="lv-name">顔色が悪い・血の気が少ない</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q108" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q108" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q108" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="目が疲れる">
+          <span class="lv-name">目が疲れる</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q109" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q109" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q109" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="乾燥肌でかさつく">
+          <span class="lv-name">乾燥肌でかさつく</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q110" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q110" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q110" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="痛みが同じ場所にとどまる">
+          <span class="lv-name">痛みが同じ場所にとどまる</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q116" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q116" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q116" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="シミ・くすみが気になる">
+          <span class="lv-name">シミ・くすみが気になる</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q117" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q117" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q117" value="ない" checked><span>ない</span></label></span>
+        </div>
       </div>
     </div>
-
-    <div class="section">
-      <h2>舌・口・目・鼻</h2>
-      <div class="questions-grid">
-        <label class="question-item">
-          <input type="checkbox">
-          <span>舌が白っぽい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>舌が赤い</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>舌に歯の跡がつく</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>舌苔が白く厚い</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>舌苔が黄色く厚い</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>舌が乾き／ひび割れる</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>口が渇きやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>目が疲れやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>目が充血しやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>鼻がつまりやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>後鼻漏（鼻水がのどに流れる）</span>
-        </label>
+    <div class="section common-section">
+      <h3>気分</h3>
+      <div class="levels">
+        <div class="level-item" data-name="イライラ・怒りっぽい">
+          <span class="lv-name">イライラ・怒りっぽい</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q111" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q111" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q111" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="ため息が多い・胸がつかえる">
+          <span class="lv-name">ため息が多い・胸がつかえる</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q112" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q112" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q112" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="不安・緊張しやすい">
+          <span class="lv-name">不安・緊張しやすい</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q113" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q113" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q113" value="ない" checked><span>ない</span></label></span>
+        </div>
       </div>
     </div>
-
-    <div class="section">
-      <h2>消化・便通・食欲</h2>
+    <div class="section common-section">
+      <h3>水・潤い</h3>
+      <div class="levels">
+        <div class="level-item" data-name="むくむ">
+          <span class="lv-name">むくむ</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q114" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q114" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q114" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="体が重だるい">
+          <span class="lv-name">体が重だるい</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q115" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q115" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q115" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="夜に寝汗をかく">
+          <span class="lv-name">夜に寝汗をかく</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q118" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q118" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q118" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="口が渇く">
+          <span class="lv-name">口が渇く</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q119" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q119" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q119" value="ない" checked><span>ない</span></label></span>
+        </div>
+      </div>
+    </div>
+    <div class="section common-section">
+      <h3>眠り・便通</h3>
+      <div class="levels">
+        <div class="level-item" data-name="眠りが浅い・夢が多い">
+          <span class="lv-name">眠りが浅い・夢が多い</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q120" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q120" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q120" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="便が柔らかい・下痢しやすい">
+          <span class="lv-name">便が柔らかい・下痢しやすい</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q121" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q121" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q121" value="ない" checked><span>ない</span></label></span>
+        </div>
+        <div class="level-item" data-name="便秘しやすい">
+          <span class="lv-name">便秘しやすい</span>
+          <span class="lv-opts"><label class="lv"><input type="radio" name="q122" value="よくある"><span>よくある</span></label><label class="lv"><input type="radio" name="q122" value="ときどき"><span>ときどき</span></label><label class="lv"><input type="radio" name="q122" value="ない" checked><span>ない</span></label></span>
+        </div>
+      </div>
       <div class="questions-grid">
-        <label class="question-item">
-          <input type="checkbox">
-          <span>食欲が落ちやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>食後に眠くなる</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>お腹が張りやすい／胃もたれ</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>便が柔らかい／水っぽい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>下痢しやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>便秘しやすい</span>
-        </label>
-        <label class="question-item">
+        <label class="question-item" data-name="下痢と便秘をくり返す">
           <input type="checkbox">
           <span>下痢と便秘をくり返す</span>
         </label>
       </div>
     </div>
-
-    <div class="section">
-      <h2>月経（該当者のみ）</h2>
+    <div class="section common-section">
+      <h3>舌（鏡で見て、あてはまるもの）</h3>
       <div class="questions-grid">
-        <label class="question-item">
+        <label class="question-item" data-name="舌が白っぽい">
           <input type="checkbox">
-          <span>月経周期が短い（25日以内）</span>
+          <span>舌が白っぽい</span>
         </label>
-        <label class="question-item">
+        <label class="question-item" data-name="舌が赤い">
           <input type="checkbox">
-          <span>月経周期が長い（35日以上）</span>
+          <span>舌が赤い</span>
         </label>
-        <label class="question-item">
+        <label class="question-item" data-name="舌に歯の跡がつく">
           <input type="checkbox">
-          <span>月経周期が不安定</span>
+          <span>舌に歯の跡がつく</span>
         </label>
-        <label class="question-item">
+        <label class="question-item" data-name="舌苔が白く厚い">
           <input type="checkbox">
-          <span>経血量が多い</span>
+          <span>舌苔が白く厚い</span>
         </label>
-        <label class="question-item">
+        <label class="question-item" data-name="舌苔が黄色く厚い">
           <input type="checkbox">
-          <span>経血量が少ない</span>
+          <span>舌苔が黄色く厚い</span>
         </label>
-        <label class="question-item">
+        <label class="question-item" data-name="舌が乾く・ひび割れる">
           <input type="checkbox">
-          <span>経血が鮮やかな赤</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>経血が暗い／黒っぽい・塊がある</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>月経痛が強い</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>温めると痛みがやわらぐ</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>冷えると痛みが強くなる</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>月経前に胸が張る</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>月経前にイライラしやすい</span>
-        </label>
-        <label class="question-item">
-          <input type="checkbox">
-          <span>月経前にむくみが出る</span>
+          <span>舌が乾く・ひび割れる</span>
         </label>
       </div>
     </div>
+    <div class="section group-section" data-group="口臭" data-label="口臭・体臭" style="display:none">
+      <h2>口臭・体臭について</h2>
+      <p class="section-note">あてはまるものにチェックしてください。</p>
+      <div class="questions-grid">
+        <label class="question-item" data-name="口内炎ができやすい">
+          <input type="checkbox">
+          <span>口内炎ができやすい</span>
+        </label>
+        <label class="question-item" data-name="舌が荒れる・痛む">
+          <input type="checkbox">
+          <span>舌が荒れる・痛む</span>
+        </label>
+        <label class="question-item" data-name="歯ぐきが腫れる・血が出る">
+          <input type="checkbox">
+          <span>歯ぐきが腫れる・血が出る</span>
+        </label>
+        <label class="question-item" data-name="口が苦い">
+          <input type="checkbox">
+          <span>口が苦い</span>
+        </label>
+        <label class="question-item" data-name="口がねばる">
+          <input type="checkbox">
+          <span>口がねばる</span>
+        </label>
+        <label class="question-item" data-name="胸やけ・げっぷが出る">
+          <input type="checkbox">
+          <span>胸やけ・げっぷが出る</span>
+        </label>
+        <label class="question-item" data-name="においは朝が強い">
+          <input type="checkbox">
+          <span>においは朝が強い</span>
+        </label>
+        <label class="question-item" data-name="においは空腹のときが強い">
+          <input type="checkbox">
+          <span>においは空腹のときが強い</span>
+        </label>
+        <label class="question-item" data-name="においは食後が強い">
+          <input type="checkbox">
+          <span>においは食後が強い</span>
+        </label>
+        <label class="question-item" data-name="においは緊張したときが強い">
+          <input type="checkbox">
+          <span>においは緊張したときが強い</span>
+        </label>
+        <label class="question-item" data-name="鼻水がのどに流れる">
+          <input type="checkbox">
+          <span>鼻水がのどに流れる</span>
+        </label>
+        <label class="question-item" data-name="のどに白い粒が出る">
+          <input type="checkbox">
+          <span>のどに白い粒が出る</span>
+        </label>
+        <label class="question-item" data-name="歯科で異常はないと言われた">
+          <input type="checkbox">
+          <span>歯科で異常はないと言われた</span>
+        </label>
+      </div>
+    </div>
+    <div class="section group-section" data-group="肌" data-label="肌（ニキビ・肌荒れ）" style="display:none">
+      <h2>肌（ニキビ・肌荒れ）について</h2>
+      <p class="section-note">あてはまるものにチェックしてください。</p>
+      <div class="questions-grid">
+        <label class="question-item" data-name="赤く腫れる">
+          <input type="checkbox">
+          <span>赤く腫れる</span>
+        </label>
+        <label class="question-item" data-name="膿を持つ">
+          <input type="checkbox">
+          <span>膿を持つ</span>
+        </label>
+        <label class="question-item" data-name="しこりになる">
+          <input type="checkbox">
+          <span>しこりになる</span>
+        </label>
+        <label class="question-item" data-name="あご・口の周りに出る">
+          <input type="checkbox">
+          <span>あご・口の周りに出る</span>
+        </label>
+        <label class="question-item" data-name="額に出る">
+          <input type="checkbox">
+          <span>額に出る</span>
+        </label>
+        <label class="question-item" data-name="頬に出る">
+          <input type="checkbox">
+          <span>頬に出る</span>
+        </label>
+        <label class="question-item" data-name="背中・胸に出る">
+          <input type="checkbox">
+          <span>背中・胸に出る</span>
+        </label>
+        <label class="question-item" data-name="月経前に増える">
+          <input type="checkbox">
+          <span>月経前に増える</span>
+        </label>
+        <label class="question-item" data-name="便秘のときに増える">
+          <input type="checkbox">
+          <span>便秘のときに増える</span>
+        </label>
+        <label class="question-item" data-name="肌が乾燥する">
+          <input type="checkbox">
+          <span>肌が乾燥する</span>
+        </label>
+        <label class="question-item" data-name="肌がべたつく">
+          <input type="checkbox">
+          <span>肌がべたつく</span>
+        </label>
+        <label class="question-item" data-name="かゆみがある">
+          <input type="checkbox">
+          <span>かゆみがある</span>
+        </label>
+      </div>
+    </div>
+    <div class="section group-section" data-group="婦人科" data-label="婦人科（月経・PMS・更年期・妊活）" style="display:none">
+      <h2>婦人科（月経・PMS・更年期・妊活）について</h2>
+      <p class="section-note">あてはまるものにチェックしてください。</p>
+      <div class="questions-grid">
+        <label class="question-item" data-name="月経周期が短い（25日以内）">
+          <input type="checkbox">
+          <span>月経周期が短い（25日以内）</span>
+        </label>
+        <label class="question-item" data-name="月経周期が長い（35日以上）">
+          <input type="checkbox">
+          <span>月経周期が長い（35日以上）</span>
+        </label>
+        <label class="question-item" data-name="月経周期が不安定">
+          <input type="checkbox">
+          <span>月経周期が不安定</span>
+        </label>
+        <label class="question-item" data-name="経血量が多い">
+          <input type="checkbox">
+          <span>経血量が多い</span>
+        </label>
+        <label class="question-item" data-name="経血量が少ない">
+          <input type="checkbox">
+          <span>経血量が少ない</span>
+        </label>
+        <label class="question-item" data-name="経血が鮮やかな赤">
+          <input type="checkbox">
+          <span>経血が鮮やかな赤</span>
+        </label>
+        <label class="question-item" data-name="経血が暗い／黒っぽい・塊がある">
+          <input type="checkbox">
+          <span>経血が暗い／黒っぽい・塊がある</span>
+        </label>
+        <label class="question-item" data-name="月経痛が強い">
+          <input type="checkbox">
+          <span>月経痛が強い</span>
+        </label>
+        <label class="question-item" data-name="温めると痛みがやわらぐ">
+          <input type="checkbox">
+          <span>温めると痛みがやわらぐ</span>
+        </label>
+        <label class="question-item" data-name="冷えると痛みが強くなる">
+          <input type="checkbox">
+          <span>冷えると痛みが強くなる</span>
+        </label>
+        <label class="question-item" data-name="月経前に胸が張る">
+          <input type="checkbox">
+          <span>月経前に胸が張る</span>
+        </label>
+        <label class="question-item" data-name="月経前にイライラしやすい">
+          <input type="checkbox">
+          <span>月経前にイライラしやすい</span>
+        </label>
+        <label class="question-item" data-name="月経前にむくみが出る">
+          <input type="checkbox">
+          <span>月経前にむくみが出る</span>
+        </label>
+        <label class="question-item" data-name="基礎体温をつけている">
+          <input type="checkbox">
+          <span>基礎体温をつけている</span>
+        </label>
+        <label class="question-item" data-name="妊活中">
+          <input type="checkbox">
+          <span>妊活中</span>
+        </label>
+        <label class="question-item" data-name="不妊治療を受けている">
+          <input type="checkbox">
+          <span>不妊治療を受けている</span>
+        </label>
+        <label class="question-item" data-name="ピル・ホルモン剤を飲んでいる">
+          <input type="checkbox">
+          <span>ピル・ホルモン剤を飲んでいる</span>
+        </label>
+      </div>
+      <div class="form-group">
+        <label>婦人科で言われた診断名（多嚢胞性卵巣・子宮内膜症・筋腫など。無ければ空欄）</label>
+        <input type="text" class="group-text" data-key="婦人科の診断名">
+      </div>
+    </div>
+    <div class="section group-section" data-group="胃腸" data-label="胃腸・便通" style="display:none">
+      <h2>胃腸・便通について</h2>
+      <p class="section-note">あてはまるものにチェックしてください。</p>
+      <div class="questions-grid">
+        <label class="question-item" data-name="胃がもたれる">
+          <input type="checkbox">
+          <span>胃がもたれる</span>
+        </label>
+        <label class="question-item" data-name="胃が痛む">
+          <input type="checkbox">
+          <span>胃が痛む</span>
+        </label>
+        <label class="question-item" data-name="吐き気がある">
+          <input type="checkbox">
+          <span>吐き気がある</span>
+        </label>
+        <label class="question-item" data-name="お腹が張る・ガスが多い">
+          <input type="checkbox">
+          <span>お腹が張る・ガスが多い</span>
+        </label>
+        <label class="question-item" data-name="空腹のときに悪くなる">
+          <input type="checkbox">
+          <span>空腹のときに悪くなる</span>
+        </label>
+        <label class="question-item" data-name="食後に悪くなる">
+          <input type="checkbox">
+          <span>食後に悪くなる</span>
+        </label>
+        <label class="question-item" data-name="冷たい物で悪くなる">
+          <input type="checkbox">
+          <span>冷たい物で悪くなる</span>
+        </label>
+        <label class="question-item" data-name="緊張・ストレスで悪くなる">
+          <input type="checkbox">
+          <span>緊張・ストレスで悪くなる</span>
+        </label>
+        <label class="question-item" data-name="食欲が落ちやすい">
+          <input type="checkbox">
+          <span>食欲が落ちやすい</span>
+        </label>
+      </div>
+    </div>
+    <div class="section group-section" data-group="眠り・気分" data-label="眠り・気分" style="display:none">
+      <h2>眠り・気分について</h2>
+      <p class="section-note">あてはまるものにチェックしてください。</p>
+      <div class="questions-grid">
+        <label class="question-item" data-name="寝つけない">
+          <input type="checkbox">
+          <span>寝つけない</span>
+        </label>
+        <label class="question-item" data-name="夜中に目が覚める">
+          <input type="checkbox">
+          <span>夜中に目が覚める</span>
+        </label>
+        <label class="question-item" data-name="朝早く目が覚める">
+          <input type="checkbox">
+          <span>朝早く目が覚める</span>
+        </label>
+        <label class="question-item" data-name="不安が強い">
+          <input type="checkbox">
+          <span>不安が強い</span>
+        </label>
+        <label class="question-item" data-name="落ち込みやすい">
+          <input type="checkbox">
+          <span>落ち込みやすい</span>
+        </label>
+        <label class="question-item" data-name="イライラが強い">
+          <input type="checkbox">
+          <span>イライラが強い</span>
+        </label>
+        <label class="question-item" data-name="動悸がする">
+          <input type="checkbox">
+          <span>動悸がする</span>
+        </label>
+      </div>
+    </div>
+    <div class="section group-section" data-group="鼻・のど" data-label="鼻・のど" style="display:none">
+      <h2>鼻・のどについて</h2>
+      <p class="section-note">あてはまるものにチェックしてください。</p>
+      <div class="questions-grid">
+        <label class="question-item" data-name="鼻水は透明で水っぽい">
+          <input type="checkbox">
+          <span>鼻水は透明で水っぽい</span>
+        </label>
+        <label class="question-item" data-name="鼻水は黄色く粘る">
+          <input type="checkbox">
+          <span>鼻水は黄色く粘る</span>
+        </label>
+        <label class="question-item" data-name="くしゃみが多い">
+          <input type="checkbox">
+          <span>くしゃみが多い</span>
+        </label>
+        <label class="question-item" data-name="季節で悪くなる">
+          <input type="checkbox">
+          <span>季節で悪くなる</span>
+        </label>
+        <label class="question-item" data-name="鼻がつまる">
+          <input type="checkbox">
+          <span>鼻がつまる</span>
+        </label>
+        <label class="question-item" data-name="のどが詰まった感じがする">
+          <input type="checkbox">
+          <span>のどが詰まった感じがする</span>
+        </label>
+      </div>
+    </div>
+    <!-- 問診の項目ここまで -->
     <div class="section">
       <div class="form-group">
         <label for="userNote">その他、伝えたいこと</label>

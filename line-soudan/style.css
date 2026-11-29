@@ -206,3 +206,76 @@ p.lead {
     font-size: 16px;
   }
 }
+/* ▼ 2026-11-29 最初の問診（3段階）と症状別の質問（build_intake_v02.py が作る並びに当てる） */
+.section h3 {
+  font-size: 0.95rem;
+  margin: 0 0 8px;
+}
+
+.section-note {
+  font-size: 0.85rem;
+  color: #8a7565;
+  margin: 0 0 10px;
+}
+
+.levels {
+  display: grid;
+  gap: 8px;
+}
+
+.level-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #e6ded3;
+  font-size: 0.9rem;
+}
+
+.lv-opts {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.section label.lv {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.section label.lv input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.section label.lv span {
+  display: inline-block;
+  min-width: 4.5em;
+  padding: 4px 8px;
+  border: 1px solid #c9b8a6;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.section label.lv input[type="radio"]:checked + span {
+  background: #57443a;
+  border-color: #57443a;
+  color: #fff;
+}
+
+.section label.lv input[type="radio"]:focus-visible + span {
+  outline: 2px solid #8a7565;
+  outline-offset: 2px;
+}
+
+.group-section h2 {
+  border-left-color: #8a7565;
+}
