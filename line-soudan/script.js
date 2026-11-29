@@ -150,7 +150,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       box.querySelectorAll(".question-item").forEach(row => {
         const c = row.querySelector('input[type="checkbox"]');
-        out.push(`${row.getAttribute("data-name")}${c && c.checked ? "+" : "-"}`);
+        // 配信の写しで古いページ（data-name が無い）に当たっても、項目名を落とさない
+        const nm = row.getAttribute("data-name") || (row.innerText || row.textContent || "").replace(/\s+/g, "");
+        out.push(`${nm}${c && c.checked ? "+" : "-"}`);
       });
       box.querySelectorAll(".group-text").forEach(t => {
         out.push(`${t.getAttribute("data-key")}：${t.value.trim() || "なし"}`);
